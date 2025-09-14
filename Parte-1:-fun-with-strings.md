@@ -1,4 +1,4 @@
-Nesta primeira parte, os desafios envolviam manipulação de texto, um ponto forte das LLMs. Usei a ferramenta para refinar a lógica, principalmente no que diz respeito a expressões regulares. Já havia usado LLM em outras situações para Regex e o resultado sempre foi extremamente satisfatório.
+Nesta primeira parte, os desafios envolviam manipulação de texto, um ponto forte das LLMs. Usei a ferramenta principalmente no que diz respeito a expressões regulares. Já havia usado LLM em outras situações para Regex e o resultado sempre foi extremamente satisfatório.
 
 [Código da Parte 1 no repositório](https://www.google.com/search?q=https://github.com/fornari03/ruby-llm-report/blob/main/ex1.rb)
 
@@ -50,7 +50,7 @@ Perguntei ao LLM: "E se eu não quisesse usar o método tally?"
 
 Alternativa:
 
-```
+```ruby
 def count_words_classic(string)
   words = string.to_s.downcase.scan(/\b\w+\b/)
   # each_with_object cria um objeto (um Hash com valor padrão 0)
