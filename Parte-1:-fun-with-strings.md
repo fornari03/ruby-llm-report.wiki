@@ -1,5 +1,3 @@
-# Parte 1: fun-with-strings
-
 Nesta primeira parte, os desafios envolviam manipulação de texto, um ponto forte das LLMs. Usei a ferramenta para refinar a lógica, principalmente no que diz respeito a expressões regulares. Já havia usado LLM em outras situações para Regex e o resultado sempre foi extremamente satisfatório.
 
 [Código da Parte 1 no repositório](https://www.google.com/search?q=https://github.com/fornari03/ruby-llm-report/blob/main/ex1.rb)
