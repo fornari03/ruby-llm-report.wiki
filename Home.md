@@ -2,7 +2,7 @@
 
 O objetivo deste relatório é explorar como uma LLM, como o Gemini e o ChatGPT, pode ser usado como uma ferramenta para acelerar o aprendizado e o desenvolvimento de aplicações em Ruby.
 
-Para isso, utilizei o LLM como um "tutor particular" e "parceiro de programação" para resolver os exercícios propostos no Homework 01. Em cada seção, documento não apenas a solução final, mas também o processo de desenvolvimento, as alternativas que explorei com a ajuda do LLM e uma análise crítica da experiência.
+Para isso, utilizei o LLM como um "tutor particular" e pra "pair programming" para resolver os exercícios propostos no Homework 01. Em cada seção, mostro destaques das implementações, o uso e influência da LLM nos códigos desenvolvidos e no aprendizado, as alternativas que explorei com a ajuda do LLM e uma análise crítica da experiência.
 
 
 ## Estrutura do Relatório
