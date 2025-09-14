@@ -38,27 +38,18 @@ Desvantagens: é mais verboso e menos legível na minha opinião
 
 ## b) Contador de Palavras
 
-- .scan(/\b\w+\b/): pedi ao LLM a "melhor forma de extrair todas as palavras de uma string em Ruby" e ela me retornou o método scan com a regex \b\w+\b. \w+ captura sequências de caracteres de palavras, e \b garante que estamos pegando apenas palavras inteiras (evita substrings). O resultado é um array de palavras.
+- `.scan(/\b[a-z0-9]+\b/)`: pedi ao LLM a "melhor forma de extrair todas as palavras de uma string em Ruby" e ela sugeriu o método `scan` com uma expressão regular. Aqui, usamos `/\b[a-z0-9]+\b/`, que captura apenas sequências de letras minúsculas e dígitos (`[a-z0-9]+`), delimitadas por fronteiras de palavra (`\b`). O resultado é um array contendo todas as palavras normalizadas (em minúsculas).
 
-- .tally: pensei em fazer um Hash e iterar sobre o array para contar, mas a LLM sugeriu o .tally. Este método já transforma um array em um Hash de contagem de frequência.
+- `Hash.new(0)` + `each`: em vez de usar o método `.tally` (desconhecia até o momento), optei por criar manualmente um hash com valor padrão `0` e iterar sobre as palavras. A cada ocorrência, incrementava o contador correspondente.
 
 ### Implementações Alternativas
 
-Perguntei ao LLM: "E se eu não quisesse usar o método tally?"
+Perguntei ao LLM: "Existe alguma forma mais direta pra fazer isso em Ruby?"
 
-Alternativa:
+Alternativa com `.tally` (Ruby 2.7+):
 
 ```ruby
-def count_words_classic(string)
-  words = string.to_s.downcase.scan(/\b\w+\b/)
-  # each_with_object cria um objeto (um Hash com valor padrão 0)
-  # e o passa para cada iteração do loop.
-  words.each_with_object(Hash.new(0)) do |word, counts|
-    counts[word] += 1
-  end
+def count_words_tally(string)
+  words = string.downcase.scan(/\b[a-z0-9]+\b/)
+  words.tally
 end
-```
-
-Vantagens: funciona em versões mais antigas do Ruby e é uma técnica muito útil de se conhecer
-
-Desvantagens: um pouco mais verboso que .tally, mas ainda assim bastante legível
